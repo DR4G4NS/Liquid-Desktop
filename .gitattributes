@@ -1,0 +1,23 @@
+*.md text eol=lf
+*.toml text eol=lf
+*.py text eol=lf
+*.cjs text eol=lf
+apps/browser-extension/package.json text eol=lf
+*.js text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.mjs text eol=lf
+*.yml text eol=lf
+*.lock text eol=lf
+.gitattributes text eol=lf
+.gitignore text eol=lf
+# Keep checksummed fixture bytes identical in Windows and Unix worktrees.
+*.sh text eol=lf
+*.ps1 text eol=lf
+*.rs text eol=lf
+*.ftl text eol=lf
+*.svg text eol=lf
+*.ico binary
+*.png binary
+*.zip binary
+docs/evidence/** -text

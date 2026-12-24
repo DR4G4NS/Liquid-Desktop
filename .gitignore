@@ -1,0 +1,17 @@
+/target/
+/.tools/
+/.test-data/
+/dist/
+/native-report/
+/.qa/
+*.log
+# Keep generated runs local. Add only reviewed, bounded summaries explicitly.
+/docs/evidence/**
+!/docs/evidence/README.md
+!/docs/evidence/windows/
+!/docs/evidence/windows/*.json
+/.impeccable/review/
+__pycache__/
+*.py[cod]
+*.sqlite-wal
+*.sqlite-shm

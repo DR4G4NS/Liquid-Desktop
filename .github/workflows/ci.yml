@@ -1,0 +1,28 @@
+name: Comprobaciones de Liquid
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verificar el formato y las dependencias fijadas
+        run: |
+          rustc -vV
+          cargo fmt --all -- --check
+          cargo metadata --locked --no-deps --format-version 1 >/dev/null
+          python3 -m compileall -q packaging
+          node scripts/check-theme-contrast.mjs
+      - name: Probar el protocolo y la traducción de los clientes
+        run: cargo test --locked -p liquid-protocol -p liquid-i18n --lib

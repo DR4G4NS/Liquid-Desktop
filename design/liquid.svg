@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="flow" x1="36" y1="22" x2="92" y2="115" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#86FAFF"/>
+      <stop offset=".32" stop-color="#00F0FF"/>
+      <stop offset=".73" stop-color="#388AFF"/>
+      <stop offset="1" stop-color="#8B5CF6"/>
+    </linearGradient>
+    <linearGradient id="crest" x1="22" y1="82" x2="90" y2="104" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#00F0FF"/>
+      <stop offset="1" stop-color="#6073FF"/>
+    </linearGradient>
+  </defs>
+  <path d="M58 8Q64 0 70 8C83 24 111 55 111 78A47 47 0 0 1 22 99C61 109 99 68 65 34C57 46 41 62 42 76Q42 84 46 89Q31 95 18 88C11 61 41 30 58 8Z" fill="url(#flow)"/>
+  <path d="M22 99C54 107 86 81 77 50C95 78 73 111 39 118Q28 111 22 99Z" fill="url(#crest)"/>
+</svg>

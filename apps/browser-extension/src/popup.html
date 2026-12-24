@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Liquid</title><link rel="stylesheet" href="popup.css"></head><body><main>
+<header><img src="liquid-48.png" width="28" height="28" alt=""><strong>Liquid</strong><h1 data-i18n="title">Link review</h1></header>
+<form id="form"><label for="links" data-i18n="links">HTTP or HTTPS links</label>
+<textarea readonly id="links" dir="ltr" rows="4" maxlength="49152" spellcheck="false" placeholder="https://…" aria-describedby="hint privacy"></textarea>
+<p id="hint" data-i18n="hint"></p><p id="privacy" data-i18n="privacy"></p>
+<div class="actions"><button id="prepare" data-i18n="prepare" type="submit" disabled></button><button id="check" data-i18n="check" type="button" disabled></button></div></form>
+<section id="page-links" hidden>
+<button type="button" id="scan" data-i18n="scan" aria-describedby="scan-hint"></button>
+<p id="scan-hint" data-i18n="scan_hint"></p>
+<div id="chooser" hidden><p id="scope"></p><fieldset id="options"><legend data-i18n="choose"></legend></fieldset>
+<p id="count" aria-live="polite"></p>
+<div class="actions"><button type="button" id="use" data-i18n="use"></button><button type="button" id="discard" data-i18n="discard"></button></div></div>
+</section>
+<p role="status" aria-live="polite" id="status"></p>
+<section><h2 data-i18n="pending"></h2><div id="pending"></div></section>
+<section><h2 data-i18n="receipts"></h2><div id="receipts"></div></section>
+<section id="closed-section" hidden><h2 data-i18n="closed"></h2><div id="closed"></div></section>
+<p><a href="auto.html" target="_blank" rel="noreferrer" data-i18n="auto_settings">Automatic capture settings</a></p>
+</main><script src="i18n.js"></script><script src="messages.js"></script><script src="popup.js"></script></body></html>

@@ -1,0 +1,30 @@
+[package]
+name = "liquid-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "liquid"
+path = "src/main.rs"
+
+[dependencies]
+liquid-protocol = { workspace = true, features = ["clipboard-watch"] }
+liquid-i18n.workspace = true
+tokio.workspace = true
+serde_json.workspace = true
+clap.workspace = true
+clap_complete.workspace = true
+ratatui.workspace = true
+unicode-segmentation = "=1.13.3"
+crossterm = { workspace = true, features = ["osc52"] }
+
+termina = "=0.4.0"
+
+[target.'cfg(unix)'.dependencies]
+libc = "=0.2.191"
+signal-hook = "=0.3.18"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "=0.61.2", features = ["Win32_Foundation", "Win32_System_Console", "Win32_System_Threading"] }

@@ -1,0 +1,112 @@
+.TH LIQUID 1 "2026-12-10" "Liquid" "Órdenes de usuario"
+.SH NOMBRE
+liquid \- gestionar descargas con el daemon local de
+un perfil
+.SH SINOPSIS
+.B liquid
+.RI [ opciones ]
+.I comando
+.RI [ argumentos ]
+.br
+.B liquid tui
+.RB [ \-\-screen-reader ]
+.br
+.B liquid-desktop
+.RB [ \-\-profile
+.IR nombre ]
+.SH DESCRIPCIÓN
+El escritorio GPUI, la TUI y las órdenes de la CLI
+comparten la cola del perfil.
+El daemon puede iniciarse al ejecutar una orden que
+requiere el perfil.
+Cerrar un cliente deja sus trabajos en el daemon.
+.SH PRIMERA DESCARGA
+Inicie el escritorio y la TUI con el mismo nombre de
+perfil para revisar
+o controlar los mismos trabajos.
+.PP
+.nf
+liquid-desktop \-\-profile personal
+liquid \-\-profile personal tui
+.fi
+.PP
+Añada un enlace HTTP o HTTPS y un destino nuevo.
+Para verificar el resultado, sustituya HUELLA por los
+64 dígitos
+hexadecimales del SHA-256 publicado por la fuente.
+La opción \-\-hold conserva el trabajo en espera. El
+alta devuelve su identificador.
+.PP
+.nf
+liquid add https://example.org/archivo \-\-output ./archivo \e
+  \-\-sha256 HUELLA \-\-hold
+liquid start UUID
+liquid inspect UUID
+.fi
+.PP
+Para esos tres comandos sin \-\-profile se usa el
+perfil predeterminado.
+Añada \-\-profile personal antes del comando si desea
+usar el perfil del ejemplo anterior.
+Para esperar la publicación desde la CLI utilice
+.BR "add \-\-wait" .
+Puede fijar el plazo en segundos con
+.BR \-\-timeout .
+.SH CONTROL E INTEGRIDAD
+.B pause UUID
+solicita la pausa. Compruebe el estado confirmado
+mediante
+.B inspect UUID
+antes de desconectar el equipo.
+.B resume UUID
+revalida el parcial y la identidad de la fuente.
+Un cambio de representación o un error de disco
+pueden requerir una decisión del usuario.
+.PP
+Cuando se suministra una referencia SHA-256, Liquid
+exige que coincida
+antes de publicar. La huella calculada de un archivo
+sin referencia externa
+sirve para identificar su contenido.
+.SH INTERFAZ Y ACCESIBILIDAD
+En Descargas se pueden consultar el progreso, el
+detalle y las acciones disponibles.
+Las secciones Enlaces, Colas, Biblioteca, Ajustes y
+Automatizaciones agrupan las
+operaciones de su perfil. La TUI admite terminales a
+partir de 40 columnas y 14 filas.
+.PP
+Use
+.B liquid tui \-\-screen-reader
+para redibujar la vista completa al cambiar de
+sección. En Xfce Terminal con Orca,
+la revisión plana permite leer las filas que el
+lector no anuncia automáticamente.
+.PP
+La opción global
+.B \-\-lang
+acepta es, en, pt-BR, fr, de, it, ja, ko, zh-Hans y
+ar.
+Los catálogos de los diez idiomas incluyen los mensajes
+de las interfaces. Los diagnósticos enviados por una
+herramienta externa pueden conservar su idioma original.
+La salida estructurada de
+.B \-\-json
+conserva el contrato del daemon.
+.SH DIAGNÓSTICO
+.BR "liquid COMANDO \-\-help" ,
+.BR "liquid torrents capabilities" ,
+.BR "liquid files capabilities"
+y
+.B liquid media components
+muestran la ayuda y las capacidades detectadas en la
+instalación.
+Las URL firmadas y las credenciales deben permanecer
+en el equipo del usuario.
+.SH ESTADO DE SALIDA
+0 indica que la operación solicitada tuvo éxito, 1 un
+fallo, 2 argumentos inválidos,
+3 intervención necesaria, 4 un problema de daemon o
+protocolo y 5 el fin del plazo de espera.
+Tras un timeout de espera, el perfil conserva el
+trabajo.

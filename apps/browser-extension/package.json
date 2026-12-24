@@ -1,0 +1,1 @@
+{"name":"liquid-link-review","version":"0.1.1","private":true,"scripts":{"test":"node --test test/*.test.cjs"}}

@@ -1,0 +1,7 @@
+# Retain the exact bytes from the signed-off crate archives, including fixtures.
+gpui-pre/** -text
+gpui-pre-windows/** -text
+gpui-pre-linux/** -text
+gpui-base/** -text
+zed-xim/** -text
+xim-ctext/** -text

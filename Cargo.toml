@@ -1,0 +1,56 @@
+[workspace]
+resolver = "3"
+members = ["crates/liquid-protocol", "crates/liquid-core", "crates/liquid-i18n", "apps/daemon", "apps/cli", "apps/desktop", "apps/native-host"]
+exclude = ["vendor/gpui-base", "vendor/gpui-pre", "vendor/gpui-pre-windows", "vendor/gpui-pre-linux", "vendor/zed-xim", "vendor/xim-ctext"]
+default-members = ["crates/liquid-protocol", "crates/liquid-core", "crates/liquid-i18n", "apps/daemon", "apps/cli", "apps/native-host"]
+
+[workspace.package]
+version = "0.1.1"
+edition = "2024"
+rust-version = "1.95"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[workspace.dependencies]
+liquid-protocol = { path = "crates/liquid-protocol" }
+liquid-core = { path = "crates/liquid-core" }
+liquid-i18n = { path = "crates/liquid-i18n" }
+tokio = { version = "=1.54.1", features = ["rt-multi-thread", "macros", "sync", "time", "net", "io-util", "signal"] }
+tokio-util = { version = "=0.7.20", features = ["rt", "io"] }
+serde = { version = "=1.0.229", features = ["derive"] }
+serde_json = "=1.0.154"
+thiserror = "=2.0.21"
+sha2 = "=0.11.1"
+rusqlite = { version = "=0.41.0", features = ["bundled"] }
+uuid = { version = "=1.29.0", features = ["v4", "serde"] }
+url = "=2.5.8"
+clap_complete = { version = "=4.6.11", default-features = false }
+clap = { version = "=4.6.7", features = ["derive", "string"] }
+reqwest = { version = "=0.13.5", default-features = false, features = ["rustls", "http2", "stream", "system-proxy", "socks"] }
+interprocess = { version = "=2.4.7", features = ["tokio"] }
+fs2 = "=0.4.3"
+tempfile = "=3.27.0"
+futures-util = "=0.3.34"
+jiff = { version = "=0.2.38", default-features = false, features = ["std"] }
+fluent-bundle = "=0.16.0"
+fluent-syntax = "=0.12.0"
+unic-langid = "=0.9.6"
+time = { version = "=0.3.55", default-features = false, features = ["std"] }
+ratatui = "=0.30.2"
+crossterm = "=0.29.0"
+gpui-kit = "=0.8.0"
+
+[patch.crates-io]
+gpui-base = { path = "vendor/gpui-base" }
+gpui-pre = { path = "vendor/gpui-pre" }
+gpui-pre-windows = { path = "vendor/gpui-pre-windows" }
+gpui-pre-linux = { path = "vendor/gpui-pre-linux" }
+zed-xim = { path = "vendor/zed-xim" }
+xim-ctext = { path = "vendor/xim-ctext" }
+
+[profile.dev]
+debug = 0
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

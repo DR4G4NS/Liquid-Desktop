@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Liquid</title><link rel="stylesheet" href="popup.css"></head><body class="settings"><main>
+<header><img src="liquid-48.png" width="28" height="28" alt=""><strong>Liquid</strong><h1 id="title"></h1></header>
+<p id="explain"></p><p id="scope"></p>
+<form id="rule"><label for="origin" id="originLabel"></label><input type="url" id="origin" dir="ltr" required placeholder="https://example.org">
+<label for="paths" id="pathLabel"></label><textarea id="paths" dir="ltr" rows="2" placeholder="/private/"></textarea>
+<div class="actions"><button type="submit" id="enable"></button><button type="button" id="grant" hidden></button><button type="button" id="cancel" hidden></button><button type="button" id="disable"></button></div></form>
+<p id="review" role="status" aria-live="polite"></p>
+<div role="status" aria-live="polite" id="status"><p id="rule-status"></p><p id="stage"></p><code dir="ltr" id="ids"></code></div>
+<button type="button" id="browser" hidden></button>
+<section><h2 id="recent"></h2><ul id="history"></ul></section>
+</main><script src="i18n.js"></script><script src="messages.js"></script><script src="auto-policy.js"></script><script src="auto-permissions.js"></script><script src="auto-settings.js"></script></body></html>

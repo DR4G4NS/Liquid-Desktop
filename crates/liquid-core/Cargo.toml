@@ -1,0 +1,63 @@
+[package]
+name = "liquid-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[features]
+bench-fixtures = []
+payload-fixtures = []
+store02-fixtures = []
+
+[dependencies]
+cap-std = "=4.0.3"
+cap-fs-ext = "=4.0.3"
+socket2 = { version = "=0.6.5", features = ["all"] }
+zeroize = "=1.9.1"
+liquid-protocol.workspace = true
+tokio = { workspace = true, features = ["process", "fs"] }
+tokio-util.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+sha2.workspace = true
+rusqlite.workspace = true
+uuid.workspace = true
+url.workspace = true
+reqwest.workspace = true
+futures-util.workspace = true
+jiff.workspace = true
+fs2.workspace = true
+tempfile.workspace = true
+aes = { version = "=0.8.4", features = ["zeroize"] }
+subtle = "=2.6.1"
+base64 = "=0.22.1"
+cbc = "=0.1.2"
+roxmltree = "=0.21.2"
+html5ever = "=0.27.0"
+httpdate = "=1.0.3"
+ring = "=0.17.14"
+snow = { version = "=0.10.3", default-features = false, features = ["std", "use-chacha20poly1305", "use-curve25519", "use-getrandom", "use-sha2"] }
+wasmi = { version = "=2.0.5", default-features = false, features = ["std", "stable", "validate", "portable-dispatch"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "=0.61.2", features = ["Win32_Foundation", "Win32_Security", "Win32_Storage_FileSystem", "Wdk_Storage_FileSystem", "Win32_System_IO", "Win32_System_JobObjects", "Win32_System_Performance", "Win32_System_ProcessStatus", "Win32_System_SystemInformation", "Win32_System_Threading", "Win32_System_Power", "Win32_System_LibraryLoader", "Win32_NetworkManagement_IpHelper", "Win32_Networking_WinSock"] }
+
+[dev-dependencies]
+clap.workspace = true
+
+[[example]]
+name = "f3_driver"
+required-features = ["bench-fixtures"]
+
+[[example]]
+name = "capacity_driver"
+required-features = ["bench-fixtures"]
+
+[[example]]
+name = "capacity_candidate_driver"
+required-features = ["bench-fixtures"]
+
+[target.'cfg(unix)'.dependencies]
+libc = "=0.2.191"
