@@ -1,0 +1,63 @@
+{
+  "passed": true,
+  "verified_at": "2026-12-16",
+  "platform": "windows-11-x86_64",
+  "binaries": {
+    "liquidd": "d37f79fdafafcccddcd4750d5782d7f3c9d2a89ac4bbce158446f2d2518b5e82",
+    "liquid": "55b719c56449e389813558676ef20d3000bf43c05770a790cf00b7cad8c0b881"
+  },
+  "protocol": 30,
+  "providers": {
+    "mediafire": {
+      "operations": [
+        "resolve_page",
+        "download"
+      ],
+      "state": "completed",
+      "bytes": 21,
+      "verification": "matched",
+      "sha256": "09d82de4111e884da7ff98d412e31d18134847f1f57ea2f86473bba8a11c0b59"
+    },
+    "google-drive": {
+      "operations": [
+        "shared_link",
+        "download"
+      ],
+      "state": "completed",
+      "bytes": 5,
+      "verification": "matched",
+      "sha256": "284e3029cce3ae5ee0b05866100e300046359f53ae4c77fe6b34c05aa7a72cee"
+    },
+    "dropbox": {
+      "operations": [
+        "shared_link",
+        "download"
+      ],
+      "state": "completed",
+      "bytes": 142,
+      "verification": "matched",
+      "sha256": "5d8e8a0e9f76cc7a0799d4426a33480c708803d7e8d0095d5b54b1f1b15fd4d1"
+    },
+    "mega": {
+      "operations": [
+        "download",
+        "verify",
+        "resume"
+      ],
+      "state": "completed",
+      "bytes": 32620740,
+      "verification": "not_requested",
+      "mega_file_mac": "matched",
+      "sha256": "47f6fb45c6a8f74a6ca55460fca0af9e5ec872060164bbc8073163f4ec7dbc8f",
+      "resume": {
+        "state": "completed",
+        "compared_every_byte_against_first_run": true,
+        "paused_received": 2527232,
+        "paused_durable": 2527232,
+        "restarted_daemon": true,
+        "sha256": "47f6fb45c6a8f74a6ca55460fca0af9e5ec872060164bbc8073163f4ec7dbc8f",
+        "verification": "matched"
+      }
+    }
+  }
+}

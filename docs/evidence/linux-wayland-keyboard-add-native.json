@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "binaries": {
+    "liquid-desktop": "2eb9b20803da7d462cfb4123805a9ac02e31646a1e672ecf76ee8637503a8456",
+    "liquid": "3790e70e119a0e541b55793235c9cd89f8aa30cb11cc4ba17bb57535a8d79e62",
+    "liquidd": "16edc97d3d029eb054df1b0a73feee713d49a9e6978512a3151d4d4ce9e39d71"
+  },
+  "protocol": 24,
+  "job": {
+    "state": "completed",
+    "verification": "not_requested",
+    "bytes": 1048629,
+    "durable": 1048629,
+    "sha256": "c46172ab37350fd4648c571cb12022e3c272d1d16806efa446b431ad35803021",
+    "compared_every_byte": true
+  }
+}

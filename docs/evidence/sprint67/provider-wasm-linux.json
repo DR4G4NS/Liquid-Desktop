@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "verified_at": "2026-12-10T04:54:58.023600+00:00",
+  "binaries": {
+    "liquid": "86d8b4453b88aaf0115e5271791d844233ce4b7bafe55c74a9081b2c66e4a32c",
+    "liquidd": "c475cf95a7a6d3c8691643b0c5a833ff07c913807511e78516acd5a303d8e13c"
+  },
+  "protocol": 28,
+  "operation": "signed_wasm_partner",
+  "sdk": 1,
+  "requests": 4,
+  "release_after_restart": 1,
+  "trapped_releases": [
+    2,
+    3
+  ],
+  "public_canary": "not_run"
+}

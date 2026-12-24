@@ -5,11 +5,17 @@
 /native-report/
 /.qa/
 *.log
-# Keep generated runs local. Add only reviewed, bounded summaries explicitly.
+# Fixtures del catálogo de proveedores. Las capturas y registros quedan fuera.
 /docs/evidence/**
-!/docs/evidence/README.md
+!/docs/evidence/linux-tui-native-pause-resume.json
+!/docs/evidence/linux-wayland-keyboard-add-native.json
+!/docs/evidence/provider-http-debian13-2026-11-19.json
+!/docs/evidence/sprint67/
+!/docs/evidence/sprint67/provider-wasm-linux.json
 !/docs/evidence/windows/
-!/docs/evidence/windows/*.json
+!/docs/evidence/windows/public-downloads.json
+!/docs/evidence/windows/microsoft-gofile.json
+!/docs/evidence/windows/shared-links.json
 /.impeccable/review/
 __pycache__/
 *.py[cod]

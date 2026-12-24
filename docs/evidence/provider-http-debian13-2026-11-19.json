@@ -1,0 +1,52 @@
+{
+  "passed": true,
+  "binaries": {
+    "liquidd": "4ee9ea9e839fd1d2092ca8868845e22993d37dea1fcf85fcbdd9af3af727cd5c",
+    "liquid": "4d4b3f26b2c7f5974aa90141be9c263d9d94d0be0448326299265ec09bd500c5"
+  },
+  "protocol": 25,
+  "requests": [
+    {
+      "method": "GET",
+      "expected_path": true,
+      "if_range": null,
+      "range": "bytes=0-0",
+      "bytes_written": 1,
+      "kind": "probe",
+      "status": 206,
+      "content_range": "bytes 0-0/1048629"
+    },
+    {
+      "method": "GET",
+      "expected_path": true,
+      "if_range": null,
+      "range": null,
+      "bytes_written": 65536,
+      "kind": "whole",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "expected_path": true,
+      "if_range": "\"liquid-control-fixture-v1\"",
+      "range": "bytes=65536-",
+      "bytes_written": 983093,
+      "kind": "resume",
+      "status": 206,
+      "content_range": "bytes 65536-1048628/1048629"
+    }
+  ],
+  "job": {
+    "state": "completed",
+    "bytes": 1048629,
+    "durable_bytes": 1048629,
+    "sha256": "c46172ab37350fd4648c571cb12022e3c272d1d16806efa446b431ad35803021",
+    "verification": "matched",
+    "file_matches": true
+  },
+  "paused": {
+    "second_sample": {
+      "durable": 65536
+    }
+  }
+}

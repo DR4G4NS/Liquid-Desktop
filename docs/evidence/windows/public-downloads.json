@@ -1,0 +1,126 @@
+{
+  "passed": true,
+  "verified_at": "2026-12-20",
+  "platform": "windows-11-x86_64",
+  "binaries": {
+    "liquid": "3812a56cc69364a720a1c69e1b40068fd11a50110445d0f69938fc16858d1333",
+    "liquidd": "ef860863c808fc1ba549e5d2faad1adbea9f8931748c9ae134788e9bd060c1b9"
+  },
+  "protocol": 30,
+  "providers": {
+    "github-releases": {
+      "passed": true,
+      "operations": [
+        "download",
+        "metadata"
+      ],
+      "collection": {
+        "candidates": 28,
+        "matched": true
+      },
+      "exit_code": 0,
+      "state": "completed",
+      "published": true,
+      "bytes": 178,
+      "sha256": "eb6729af60025cba92e871d9db88187035b9f48193cc82794ea0b806b6b7593d",
+      "verification": "matched",
+      "source_origin_only": true
+    },
+    "internet-archive": {
+      "passed": true,
+      "operations": [
+        "download",
+        "metadata"
+      ],
+      "collection": {
+        "candidates": 19,
+        "matched": true
+      },
+      "exit_code": 0,
+      "state": "completed",
+      "published": true,
+      "bytes": 60146,
+      "sha256": "6afa05e5eec3e50da7f1f0c4105152a772402a1453c2fe4bdfee091d7ad4f9a7",
+      "verification": "matched",
+      "source_origin_only": true
+    },
+    "github-file": {
+      "passed": true,
+      "operations": [
+        "download"
+      ],
+      "exit_code": 0,
+      "state": "completed",
+      "published": true,
+      "bytes": 13,
+      "sha256": "03ba204e50d126e4674c005e04d82e84c21366780af1f43bd54a37816b6ab340",
+      "verification": "matched",
+      "source_origin_only": true
+    },
+    "pixeldrain": {
+      "passed": true,
+      "operations": [
+        "download"
+      ],
+      "exit_code": 0,
+      "state": "completed",
+      "published": true,
+      "bytes": 5,
+      "sha256": "b5a2c96250612366ea272ffac6d9744aaf4b45aacd96aa7cfcb931ee3b558259",
+      "verification": "matched",
+      "source_origin_only": true
+    },
+    "mediafire": {
+      "passed": true,
+      "operations": [
+        "download"
+      ],
+      "exit_code": 0,
+      "state": "completed",
+      "published": true,
+      "bytes": 21,
+      "sha256": "09d82de4111e884da7ff98d412e31d18134847f1f57ea2f86473bba8a11c0b59",
+      "verification": "matched",
+      "source_origin_only": true
+    },
+    "google-drive": {
+      "passed": true,
+      "operations": [
+        "download"
+      ],
+      "exit_code": 0,
+      "state": "completed",
+      "published": true,
+      "bytes": 5,
+      "sha256": "284e3029cce3ae5ee0b05866100e300046359f53ae4c77fe6b34c05aa7a72cee",
+      "verification": "matched",
+      "source_origin_only": true
+    },
+    "dropbox": {
+      "passed": true,
+      "operations": [
+        "download"
+      ],
+      "exit_code": 0,
+      "state": "completed",
+      "published": true,
+      "bytes": 1821706,
+      "sha256": "ae645a681a6d3aa1b7757b653ce9b709db8f51fc459ed0e0466dfe455512bfa5",
+      "verification": "matched",
+      "source_origin_only": true
+    },
+    "mega": {
+      "passed": true,
+      "operations": [
+        "download"
+      ],
+      "exit_code": 0,
+      "state": "completed",
+      "published": true,
+      "bytes": 32620740,
+      "sha256": "47f6fb45c6a8f74a6ca55460fca0af9e5ec872060164bbc8073163f4ec7dbc8f",
+      "verification": "matched",
+      "source_origin_only": true
+    }
+  }
+}

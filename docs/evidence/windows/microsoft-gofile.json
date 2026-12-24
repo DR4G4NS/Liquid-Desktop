@@ -1,0 +1,68 @@
+{
+  "passed": true,
+  "verified_at": "2026-12-20",
+  "platform": "windows-11-x86_64",
+  "binaries": {
+    "liquid": "10fe6a6f6947972c8b2d73628418b94e83f71823a3cd8001c84e7fe8d02df299",
+    "liquidd": "f1e97f4b87158e38ca0676e19bafe9c39def4ef8c3cef20e0d6cad5587cdb4ef"
+  },
+  "protocol": 30,
+  "providers": {
+    "sharepoint": {
+      "passed": true,
+      "operations": [
+        "download"
+      ],
+      "name_lookup": true,
+      "exit_code": 0,
+      "state": "completed",
+      "published": true,
+      "bytes": 1254865,
+      "sha256": "92b0400cee14ed189694ff1ef518cd5acdc210e3edf3b0ed301723c706bd7ff0",
+      "verification": "matched",
+      "source_origin_only": true
+    },
+    "onedrive-office": {
+      "passed": true,
+      "operations": [
+        "download"
+      ],
+      "name_lookup": true,
+      "exit_code": 0,
+      "state": "completed",
+      "published": true,
+      "bytes": 1487292,
+      "sha256": "c555db290a2575ae2b8cc55cf107e39e05c6b4dc61ef0ea3949ea56894357806",
+      "verification": "matched",
+      "source_origin_only": true
+    },
+    "onedrive": {
+      "passed": true,
+      "operations": [
+        "download"
+      ],
+      "name_lookup": true,
+      "exit_code": 0,
+      "state": "completed",
+      "published": true,
+      "bytes": 102145,
+      "sha256": "961693cdcaa6f6d4d376622066940cd7c65e6736e47535e65e327449ee963c8a",
+      "verification": "matched",
+      "source_origin_only": true
+    },
+    "gofile": {
+      "passed": true,
+      "operations": [
+        "download"
+      ],
+      "name_lookup": true,
+      "exit_code": 0,
+      "state": "completed",
+      "published": true,
+      "bytes": 9267,
+      "sha256": "dce9a21f84de7d882ac446861c04a0951d19823c4fc5992ba46ad53fd413527d",
+      "verification": "matched",
+      "source_origin_only": true
+    }
+  }
+}
