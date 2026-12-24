@@ -118,13 +118,15 @@ def check(binaries):
     service = binaries / ("liquidd" + suffix)
     report["binary_sha256"] = {path.name: sha(path) for path in (cli, service)}
     with tempfile.TemporaryDirectory(prefix="liquid-f10-locales-") as tmp:
-        private = Path(tmp)
+        # Use the final directory name for both clients. Windows often passes a
+        # short TEMP alias, which the daemon expands when saving a job.
+        private = Path(tmp).resolve(strict=True)
         runtime = private / "run"
         runtime.mkdir(mode=0o700)
         env = dict(
             os.environ,
             LIQUID_DATA_DIR=str(private / "data"),
-            HOME=tmp,
+            HOME=str(private),
             XDG_RUNTIME_DIR=str(runtime),
             NO_COLOR="1",
         )
@@ -194,10 +196,12 @@ def check(binaries):
             reply = json.loads(baseline)["reply"]
             assert reply["kind"] == "job"
             record = reply["data"]
-            expected_path = str(destination)
-            if os.name == "nt" and record["destination"].startswith("\\\\?\\"):
-                expected_path = "\\\\?\\" + expected_path
-            assert record["id"] == uid and record["destination"] == expected_path
+            assert record["id"] == uid
+            stored = Path(record["destination"])
+            # Resolve the existing directory only. The held job must preserve
+            # every code point of the requested filename and publish no file.
+            assert stored.parent.samefile(private)
+            assert stored.name == destination.name, (stored.name, destination.name)
             assert (
                 record["expected_sha256"] == digest
                 and record["source"] == "http://127.0.0.1:1"
@@ -217,7 +221,8 @@ def check(binaries):
                 assert direct["cli-shell-usage"] in help_text, lang
                 assert direct["downloads-state-held"] in output, lang
                 assert (
-                    uid in output and digest in output and str(destination) in output
+                    uid in output and digest in output
+                    and (str(destination) in output or str(stored) in output)
                 ), lang
                 assert run("--json", "inspect", uid, lang=lang) == baseline, lang
                 assert (

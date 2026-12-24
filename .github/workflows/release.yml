@@ -1,6 +1,12 @@
 name: Paquetes de Liquid
 on:
   workflow_dispatch:
+    inputs:
+      platform:
+        type: choice
+        description: Paquetes para la comprobación manual
+        options: [both, windows, linux]
+        default: both
   push:
     tags: ['v*']
 permissions:
@@ -22,7 +28,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, windows-2022]
+        os: ${{ fromJSON(inputs.platform == 'windows' && '["windows-2022"]' || inputs.platform == 'linux' && '["ubuntu-24.04"]' || '["ubuntu-24.04","windows-2022"]') }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 120
     steps:
@@ -46,6 +52,8 @@ jobs:
         shell: pwsh
         run: |
           $env:CARGO_TARGET_DIR = Join-Path $env:RUNNER_TEMP 'cargo-target'
+          $env:TEMP = (New-Item -ItemType Directory -Path (Join-Path $env:RUNNER_TEMP 'liquid-tests')).FullName
+          $env:TMP = $env:TEMP
           ./scripts/windows-release.ps1 -Flavor desktop -PortableOnly -Output "$env:RUNNER_TEMP/drop"
       - name: Instalar bibliotecas de Linux
         if: runner.os == 'Linux'
